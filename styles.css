@@ -120,3 +120,75 @@ a:focus-visible { outline:3px solid rgba(0,113,227,.62); outline-offset:4px; }
 /* Keep the opening section label together as one compact line. */
 #approach > .section-kicker { flex-wrap:nowrap; white-space:nowrap; }
 
+/* Portfolio content structure ------------------------------------------------
+   These rules extend the existing editorial system; they intentionally reuse
+   its paper, ink, hairline, and restrained-blue palette. */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.project h2 { margin:36px 0 18px; color:#1d1d1f; font-size:clamp(36px,3.5vw,54px); line-height:.96; letter-spacing:-.07em; }
+.project h2 em { font-family:inherit; font-style:normal; font-weight:700; color:var(--blue); letter-spacing:inherit; }
+
+.formula-gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:14px 0 54px; }
+.formula-gallery figure { position:relative; min-height:260px; margin:0; overflow:hidden; border:1px solid var(--glass-border); border-radius:var(--radius-md); background:#f5f5f7; box-shadow:0 13px 30px rgba(58,72,103,.11); }
+.formula-gallery img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.formula-gallery figure:hover img { transform:scale(1.025); }
+.formula-gallery figcaption { position:absolute; right:0; bottom:0; left:0; padding:18px; color:#fff; background:linear-gradient(transparent,rgba(5,9,16,.68)); font:10px "DM Mono",monospace; letter-spacing:.08em; }
+
+.iteration-log { margin:14px 0; padding:32px 34px 0; border:1px solid rgba(29,29,31,.14); border-radius:var(--radius-lg); background:rgba(255,255,255,.54); box-shadow:0 10px 26px rgba(58,72,103,.07); }
+.iteration-heading { display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:22px; }
+.iteration-heading h3 { margin:0; color:#1d1d1f; font-size:clamp(24px,2.8vw,34px); letter-spacing:-.055em; }
+.iteration-grid { display:grid; grid-template-columns:repeat(3,1fr); margin:0 -34px; border-top:1px solid rgba(29,29,31,.14); }
+.iteration-grid article { padding:28px 26px 32px; border-right:1px solid rgba(29,29,31,.14); }
+.iteration-grid article:last-child { border-right:0; }
+.iteration-grid p { margin:0; color:#6e6e73; font:10px "DM Mono",monospace; letter-spacing:.04em; line-height:1.5; }
+.iteration-grid h4 { margin:42px 0 13px; color:#1d1d1f; font-size:20px; letter-spacing:-.045em; }
+.iteration-grid span { display:block; color:#515154; font-size:13px; line-height:1.65; }
+.launcher-project { margin-top:14px; }
+.myo-gallery { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.myo-gallery .housing-sandblasted img { object-position:center; }
+@media (max-width:900px) { .myo-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:620px) { .myo-gallery { grid-template-columns:1fr; } }
+
+.field-notes { margin-top:0; padding-top:128px; padding-bottom:128px; background:#f5f2eb; border-top:1px solid rgba(29,29,31,.1); }
+.field-notes-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.field-note { min-height:320px; display:flex; flex-direction:column; }
+.field-note:nth-child(4) { background:#eeeef7; }
+.field-note-payload { grid-column:auto; display:flex; min-height:320px; padding:0; overflow:hidden; background:#edf4ff; }
+.field-note-payload figure { height:174px; margin:0; overflow:hidden; background:#fff; }
+.field-note-payload img { min-height:0; height:100%; padding:12px; object-fit:contain; }
+.field-note-payload > div { display:flex; flex:1; flex-direction:column; justify-content:flex-start; padding:23px 25px 26px; }
+.field-note-payload h3 { margin-top:25px; }
+
+.analysis-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.analysis-grid figure { min-height:360px; }
+.analysis-grid figcaption { display:grid; grid-template-columns:auto 1fr; column-gap:11px; row-gap:5px; }
+.analysis-grid figcaption strong { font-size:11px; }
+.analysis-grid figcaption small { grid-column:2; color:rgba(255,255,255,.86); font-size:10px; font-weight:500; line-height:1.45; }
+
+.closing > .section-kicker { position:relative; margin-bottom:32px; color:#c8d0df; }
+.closing > .section-kicker span { color:#8ecbff; }
+.closing .experience-ledger { position:relative; max-width:900px; margin:0 0 76px; }
+.closing .experience-ledger p { color:#aab6cb; }
+.closing .experience-ledger span { color:#aab6cb; }
+.closing .experience-ledger strong { color:#fff; }
+.closing > .eyebrow { position:relative; }
+
+.zoomable { cursor:zoom-in; }
+.zoomable:focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+.lightbox { position:fixed; z-index:50; inset:0; display:grid; place-items:center; padding:40px; background:rgba(13,17,25,.92); }
+.lightbox[hidden] { display:none; }
+.lightbox-image { display:block; max-width:min(1200px,100%); max-height:calc(100vh - 112px); object-fit:contain; box-shadow:0 24px 80px rgba(0,0,0,.45); }
+.lightbox-close { position:fixed; top:18px; right:20px; width:44px; height:44px; border:1px solid rgba(255,255,255,.45); border-radius:50%; color:#fff; background:rgba(255,255,255,.09); font-size:29px; line-height:1; cursor:pointer; }
+.lightbox-close:hover { background:rgba(255,255,255,.2); }
+.lightbox-caption { position:fixed; right:80px; bottom:18px; left:24px; margin:0; color:rgba(255,255,255,.8); font:11px "DM Mono",monospace; letter-spacing:.04em; }
+body.lightbox-open { overflow:hidden; }
+
+@media (max-width:767px) {
+  .formula-gallery,.iteration-grid,.field-notes-grid,.analysis-grid { grid-template-columns:1fr; }
+  .formula-gallery { margin-bottom:36px; }.formula-gallery figure { min-height:220px; }
+  .iteration-log { padding:26px 22px 0; }.iteration-heading { display:block; }.iteration-heading h3 { margin-top:12px; }
+  .iteration-grid { margin:0 -22px; }.iteration-grid article { padding:25px 22px; border-right:0; border-bottom:1px solid rgba(29,29,31,.14); }.iteration-grid article:last-child { border-bottom:0; }
+  .iteration-grid h4 { margin-top:26px; }
+  .field-notes { padding-top:92px; padding-bottom:92px; }.field-note,.field-note-payload { min-height:0; }.field-note-payload figure { height:210px; }
+  .analysis-grid figure { min-height:270px; }.lightbox { padding:60px 18px 42px; }.lightbox-caption { right:18px; }
+}
+

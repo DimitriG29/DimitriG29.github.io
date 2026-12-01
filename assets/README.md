@@ -1,5 +1,4 @@
-# Résumé slot
+# Portfolio assets
 
-When the résumé is ready, put its public PDF in this folder as `dimitri-gunawan-resume.pdf`.
-
-Then replace the “Résumé / upload pending” element in `index.html` with a link to `assets/dimitri-gunawan-resume.pdf`.
+Source images and video used by the portfolio. The NUStars Altium schematic is
+served from `nustars-payload-power-schematic.png`.

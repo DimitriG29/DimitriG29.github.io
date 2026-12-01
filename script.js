@@ -44,3 +44,54 @@ document.querySelectorAll('[data-copy-email]').forEach((action) => {
       .catch(() => { emailStatus.textContent = 'Email: DimitriGunawan2029@gmail.com'; });
   });
 });
+
+// A dependency-free image viewer keeps CAD, Altium, and simulation visuals
+// inspectable without sending visitors away from the portfolio.
+const lightbox = document.querySelector('#image-lightbox');
+const lightboxImage = lightbox?.querySelector('.lightbox-image');
+const lightboxCaption = lightbox?.querySelector('.lightbox-caption');
+const closeLightbox = lightbox?.querySelector('.lightbox-close');
+let lightboxTrigger = null;
+
+function closeImageLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  document.body.classList.remove('lightbox-open');
+  lightboxImage.removeAttribute('src');
+  lightboxTrigger?.focus();
+}
+
+document.querySelectorAll('.zoomable').forEach((figure) => {
+  const image = figure.querySelector('img');
+  if (!image || !lightbox) return;
+
+  figure.tabIndex = 0;
+  figure.setAttribute('role', 'button');
+  figure.setAttribute('aria-label', `Expand image: ${image.alt}`);
+
+  const open = () => {
+    lightboxTrigger = figure;
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+    lightboxCaption.textContent = figure.querySelector('figcaption')?.textContent.trim() || image.alt;
+    lightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeLightbox.focus();
+  };
+
+  figure.addEventListener('click', open);
+  figure.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      open();
+    }
+  });
+});
+
+closeLightbox?.addEventListener('click', closeImageLightbox);
+lightbox?.addEventListener('click', (event) => {
+  if (event.target === lightbox) closeImageLightbox();
+});
+addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeImageLightbox();
+});
