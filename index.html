@@ -3,130 +3,146 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Dimitri Gunawan — mechanical engineering, mechatronics, and robotics." />
-    <meta name="theme-color" content="#f5f2eb" />
-    <title>Dimitri Gunawan — Mechanical Engineer</title>
+    <meta name="description" content="Dimitri Gunawan, mechanical engineering, mechatronics, and robotics portfolio." />
+    <meta name="theme-color" content="#f7f7f5" />
+    <title>Dimitri Gunawan | Mechanical Engineering</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="noise" aria-hidden="true"></div>
-    <header class="nav-wrap">
-      <nav class="nav" aria-label="Main navigation">
-        <a class="wordmark" href="#top" aria-label="Dimitri Gunawan, home">Dimitri Gunawan</a>
-        <div class="nav-links"><a href="#work">Work</a><a href="#notes">Notes</a><a href="#contact">Contact</a></div>
-        <a class="nav-cta" href="#contact">Let&rsquo;s talk <span aria-hidden="true">↗</span></a>
+    <header class="site-header">
+      <a class="site-name" href="#top">Dimitri Gunawan</a>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="mailto:DimitriGunawan2029@u.northwestern.edu?subject=Resume%20request">Resume</a>
+        <a href="https://github.com/DimitriG29" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/dimitrigunawan/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:DimitriGunawan2029@u.northwestern.edu">DimitriGunawan2029@u.northwestern.edu</a>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero section" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="signal"></span> Mechanical engineering · Mechatronics · Robotics</p>
-          <h1 id="hero-title">Dimitri<br /><em>Gunawan</em></h1>
-          <p class="hero-intro">Mechanical engineering student at Northwestern. I like owning the full stack of a machine—from first-principles CAD, simulation, and PCB layout to machining, testing to failure, and shipping hardware that actually works.</p>
-          <div class="hero-actions"><a class="button button-light" href="#work">Explore selected work <span>↓</span></a></div>
+      <section class="hero page-section" aria-labelledby="hero-title">
+        <div class="section-index">01</div>
+        <div class="hero-copy">
+          <h1 id="hero-title">Dimitri Gunawan</h1>
+          <p>Mechanical engineering student at Northwestern University. I work across CAD, simulation, PCB layout, machining, and hardware validation to build machines that can be manufactured and used.</p>
+          <p class="hero-links"><a href="#work">Selected work</a><a href="mailto:DimitriGunawan2029@u.northwestern.edu">Email</a></p>
         </div>
-        <div class="hero-stage reveal" aria-label="Exploded Myo-20 actuator render">
-          <div class="hero-light"></div>
-          <img class="hero-art" src="assets/myo-exploded.png" width="1920" height="722" alt="Exploded Myo-20 actuator render" />
-          <div class="stage-label label-top">01 / Featured work</div><div class="stage-label label-right">Designed to move</div>
-          <div class="stage-card"><span>KINETIC ROBOTICS</span><strong>Engineering that<br />moves forward.</strong><i></i></div>
-        </div>
-        <div class="hero-footer reveal"><span>Scroll to explore</span><span class="scroll-line"></span><span>2026 / Portfolio</span></div>
+        <figure class="hero-figure">
+          <img src="assets/myo-exploded.png" width="1920" height="722" alt="Exploded Myo-20 actuator assembly render" />
+          <figcaption>Fig. 1 | Myo-20 QDD actuator, exploded assembly render</figcaption>
+        </figure>
       </section>
 
-      <section class="work section" id="work" aria-labelledby="work-title">
-        <div class="work-heading reveal"><div class="section-kicker"><span>02</span> Selected work</div><h2 class="sr-only" id="work-title">Selected work</h2></div>
+      <section class="page-section work-section" id="work" aria-labelledby="work-title">
+        <div class="section-heading"><span class="section-index">02</span><h2 id="work-title">Selected Work</h2></div>
 
-        <article class="project project-feature formula-feature reveal" aria-labelledby="formula-title">
-          <figure class="project-visual image-visual battery-visual zoomable">
-            <img src="assets/tractive-open-assembly.png" width="687" height="538" loading="lazy" alt="Open CAD view of Dimitri's current Formula Racing tractive battery enclosure" />
-            <figcaption>CURRENT CAR / ENCLOSURE DESIGN</figcaption>
-          </figure>
-          <div class="project-copy">
-            <p class="project-number">PROJECT 01 / NORTHWESTERN FORMULA RACING</p>
-            <h2 id="formula-title">Tractive<br /><em>battery.</em></h2>
-            <p class="project-description">I&rsquo;m designing the current car&rsquo;s tractive battery enclosure around Formula Student compliance, air-cooling paths, internal HV electronics routing, and fastener/seam failure-mode calculations under 40 g longitudinal/lateral and 20 g vertical load cases. Previously, I designed and manufactured our 80 kW high-voltage enclosure (integrating the manual service disconnect and energy meter) alongside liquid-cooled aluminum cold plates for the rear inverter and battery segments.</p>
-            <ul class="tag-list"><li>FSAE Compliance</li><li>40g / 20g Structural</li><li>Air &amp; Liquid Cooling</li><li>HV Packaging</li></ul><a class="project-link" href="#analysis">See the analysis <span>↓</span></a>
+        <article class="project" aria-labelledby="formula-title">
+          <div class="project-heading">
+            <span class="project-index">01</span>
+            <div><h2 id="formula-title">Tractive Battery</h2><p class="spec-line">Formula Student | 40g/20g load cases | Air + liquid cooling | HV packaging</p></div>
+          </div>
+          <div class="project-layout">
+            <div class="project-copy">
+              <p>I am designing the current car's tractive battery enclosure around Formula Student compliance, air-cooling paths, internal HV electronics routing, and fastener and seam failure-mode calculations under 40 g longitudinal and lateral, plus 20 g vertical load cases.</p>
+              <p>Previously, I designed and manufactured our 80 kW high-voltage enclosure, including the manual service disconnect and energy meter, alongside liquid-cooled aluminum cold plates for the rear inverter and battery segments.</p>
+            </div>
+            <figure class="media-figure zoomable">
+              <img src="assets/tractive-open-assembly.png" width="687" height="538" loading="lazy" alt="Open CAD view of the Formula Racing tractive battery enclosure" />
+              <figcaption>Fig. 2.1 | Tractive battery enclosure CAD assembly</figcaption>
+            </figure>
+          </div>
+          <div class="figure-grid formula-figures">
+            <figure class="media-figure zoomable"><img src="assets/tractive-front-left.png" width="836" height="567" loading="lazy" alt="Front-left CAD view of the tractive battery enclosure" /><figcaption>Fig. 2.2 | Tractive battery enclosure, front-left</figcaption></figure>
+            <figure class="media-figure zoomable"><img src="assets/tractive-front-right.png" width="870" height="540" loading="lazy" alt="Front-right CAD view of the tractive battery enclosure" /><figcaption>Fig. 2.3 | Tractive battery enclosure, front-right</figcaption></figure>
           </div>
         </article>
-        <div class="formula-gallery reveal" aria-label="Formula Racing tractive battery CAD renders">
-          <figure class="zoomable"><img src="assets/tractive-front-left.png" width="836" height="567" loading="lazy" alt="Front-left CAD view of the tractive battery enclosure" /><figcaption>ENCLOSURE / FRONT-LEFT</figcaption></figure>
-          <figure class="zoomable"><img src="assets/tractive-front-right.png" width="870" height="540" loading="lazy" alt="Front-right CAD view of the tractive battery enclosure" /><figcaption>ENCLOSURE / FRONT-RIGHT</figcaption></figure>
-        </div>
 
-        <article class="project project-feature reveal" aria-labelledby="myo-title">
-          <figure class="project-visual video-visual myo-demo-visual">
-            <video controls playsinline preload="metadata" poster="assets/myo-render.png" width="1920" height="867" aria-label="Myo-20 actuator demonstration"><source src="assets/myo-demo.mp4" type="video/mp4" />Your browser does not support this video.</video>
-            <figcaption>LIVE ACTUATOR DEMO / 2026</figcaption>
-          </figure>
-          <div class="project-copy">
-            <p class="project-number">PROJECT 02 / KINETIC ROBOTICS</p><h2 id="myo-title">QDD<br /><em>actuation.</em></h2>
-            <p class="project-description">Founder and lead mechanical engineer for an 85 mm-class, plug-and-play QDD actuator with FOC control—built to make capable actuation accessible to robotics researchers and builders. Raised over $10k in 5 months, piloted in Northwestern mechatronics classes, and shipped to university labs (including NYU and UMich) and private companies.</p>
-            <ul class="tag-list"><li>20 Nm peak / 6–7 Nm cont.</li><li>15 arc-min backlash</li><li>&lt;$200 BOM</li><li>$10k+ raised</li></ul><a class="project-link" href="#contact">Discuss this project <span>↗</span></a>
+        <article class="project" aria-labelledby="myo-title">
+          <div class="project-heading">
+            <span class="project-index">02</span>
+            <div><h2 id="myo-title">QDD Actuator (Myo-20)</h2><p class="spec-line">20 Nm peak | 6 to 7 Nm continuous | 15 arc-min backlash | &lt;$200 BOM | $10k+ raised</p></div>
+          </div>
+          <div class="project-layout">
+            <div class="project-copy">
+              <p>Founder and lead mechanical engineer for an 85 mm-class, plug-and-play QDD actuator with FOC control. I built it to make capable actuation accessible to robotics researchers and builders.</p>
+              <p>Raised over $10k in five months, piloted the actuator in Northwestern mechatronics classes, and shipped units to university labs, including NYU and UMich, plus private companies.</p>
+            </div>
+            <figure class="media-figure video-figure">
+              <video controls playsinline preload="metadata" poster="assets/myo-render.png" width="1920" height="867" aria-label="Myo-20 actuator demonstration"><source src="assets/myo-demo.mp4" type="video/mp4" />Your browser does not support this video.</video>
+              <figcaption>Fig. 3.1 | Myo-20 actuator demonstration</figcaption>
+            </figure>
+          </div>
+          <div class="figure-grid myo-figures">
+            <figure><img src="assets/myo-electronics.jpg" width="900" height="1600" loading="lazy" alt="Myo-20 electronics and control board inside the assembled housing" /><figcaption>Fig. 3.2 | Integrated control board</figcaption></figure>
+            <figure><img src="assets/myo-build.jpg" width="1126" height="2000" loading="lazy" alt="Machined motor assembly held during the Myo-20 build" /><figcaption>Fig. 3.3 | Hardware assembly</figcaption></figure>
+            <figure><img src="assets/myo-machined-housing.jpg" width="1126" height="2000" loading="lazy" alt="Machined aluminum Myo-20 housing component on a CNC machine" /><figcaption>Fig. 3.4 | Housing during machining</figcaption></figure>
+            <figure><img src="20261124_154807.jpg" width="2473" height="1392" loading="lazy" alt="Sandblasted aluminum Myo-20 housing held after machining" /><figcaption>Fig. 3.5 | Sandblasted housing</figcaption></figure>
+            <figure><img src="assets/myo-prototype.jpg" width="1126" height="2000" loading="lazy" alt="Early 3D printed Myo-20 actuator prototype on a workbench" /><figcaption>Fig. 3.6 | Early prototype</figcaption></figure>
+          </div>
+          <section class="iteration-log" aria-labelledby="iteration-title">
+            <div class="subsection-heading"><span>03.A</span><h3 id="iteration-title">Iteration Log</h3></div>
+            <div class="iteration-grid">
+              <article><span>Rev. 01</span><h3>3D-Printed + Open Motor</h3><p>Built around a WK8110 open motor to hit a sub-$200 BOM. Magnetic pull between the rotor and stator caused concentricity rubbing and torque ripple, which worsened as motor heat deformed the plastic.</p></article>
+              <article><span>Rev. 02</span><h3>Polycarbonate + Integrated Gearbox</h3><p>Pivoted to an integrated motor-gearbox, GIM 8108-8, in polycarbonate. Solved structural stiffness, but poor heat rejection choked continuous torque.</p></article>
+              <article><span>Rev. 03</span><h3>Hybrid Aluminum + Polycarbonate</h3><p>Moved to a machined-aluminum structural housing for heat rejection with a polycarbonate rear cover for the control board, reaching 6 Nm continuous torque. Tightened gearbox-to-housing contact tolerances and sandblasted the outer faces to target 6.5 to 7 Nm on budget.</p></article>
+            </div>
+          </section>
+          <article class="project-subitem" aria-labelledby="jumpstart-title">
+            <figure class="media-figure"><img src="assets/garage-jumpstart.png" width="1272" height="712" loading="lazy" alt="Dimitri presenting the Myo-20 at Northwestern The Garage Jumpstart Demo Day" /><figcaption>Fig. 3.7 | Myo-20 presentation at Northwestern The Garage Jumpstart Demo Day</figcaption></figure>
+            <div><span>02.A</span><h3 id="jumpstart-title">Jumpstart Demo Day</h3><p>Presented the Myo-20 design approach and the case for accessible, capable robotic actuation at Northwestern The Garage.</p></div>
+          </article>
+        </article>
+
+        <article class="project" aria-labelledby="launcher-title">
+          <div class="project-heading">
+            <span class="project-index">03</span>
+            <div><h2 id="launcher-title">Electromagnetic Rail Launcher</h2><p class="spec-line">48 V / 90 A system | High-current electronics | Mechanical rail assembly</p></div>
+          </div>
+          <div class="project-layout">
+            <div class="project-copy"><p>Design lead, with one partner, for an electromagnetically powered rail launcher using a 48 V, 90 A system to launch tennis balls. I owned the high-current power electronics and the mechanical rail assembly.</p></div>
+            <figure class="media-figure video-figure"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Electromagnetic ball launcher demonstration"><source src="assets/railgun-demo-web.mp4" type="video/mp4" />Your browser does not support this video.</video><figcaption>Fig. 4.1 | Electromagnetic rail launcher bench demonstration</figcaption></figure>
           </div>
         </article>
-        <div class="myo-gallery reveal" aria-label="Myo-20 project gallery">
-          <figure><img src="assets/myo-electronics.jpg" width="900" height="1600" loading="lazy" alt="Myo-20 electronics and control board inside the assembled housing" /><figcaption>Integrated control</figcaption></figure>
-          <figure><img src="assets/myo-build.jpg" width="1126" height="2000" loading="lazy" alt="Machined motor assembly held during the Myo-20 build" /><figcaption>Hardware in hand</figcaption></figure>
-          <figure><img src="assets/myo-machined-housing.jpg" width="1126" height="2000" loading="lazy" alt="Machined aluminum Myo-20 housing component on a CNC machine" /><figcaption>Housing / machining</figcaption></figure>
-          <figure class="housing-sandblasted"><img src="20261124_154807.jpg" width="2473" height="1392" loading="lazy" alt="Sandblasted aluminum Myo-20 housing held after machining" /><figcaption>Housing / sandblasted</figcaption></figure>
-          <figure><img src="assets/myo-prototype.jpg" width="1126" height="2000" loading="lazy" alt="Early 3D printed Myo-20 actuator prototype on a workbench" /><figcaption>Rapid iteration</figcaption></figure>
-        </div>
-        <section class="iteration-log reveal" aria-labelledby="iteration-title">
-          <div class="iteration-heading"><p class="project-number">MYO-20 / DEVELOPMENT HISTORY</p><h3 id="iteration-title">Iteration log</h3></div>
-          <div class="iteration-grid">
-            <article><p>REV 01 / 3D-PRINTED + OPEN MOTOR</p><h4>Prototype for cost</h4><span>Built around a WK8110 open motor to hit a sub-$200 BOM. Magnetic pull between the rotor and stator caused concentricity rubbing and torque ripple, which worsened as motor heat deformed the plastic.</span></article>
-            <article><p>REV 02 / POLYCARBONATE + INTEGRATED GEARBOX</p><h4>Structure, then heat</h4><span>Pivoted to an integrated motor-gearbox (GIM 8108-8) in polycarbonate. Solved structural stiffness, but poor heat rejection choked continuous torque.</span></article>
-            <article><p>REV 03 / HYBRID ALUMINUM + POLYCARBONATE</p><h4>Conduction as a feature</h4><span>Moved to a machined-aluminum structural housing for heat rejection with a polycarbonate rear cover for the control board—hitting 6 Nm continuous torque. Tightened gearbox-to-housing contact tolerances for conduction and sandblasted the outer faces to push toward 6.5–7 Nm on budget.</span></article>
-          </div>
-        </section>
-        <article class="project-moment reveal">
-          <img src="assets/garage-jumpstart.png" width="1272" height="712" loading="lazy" alt="Dimitri presenting the Myo-20 at Northwestern The Garage Jumpstart Demo Day" />
-          <div><p class="project-number">PRESENTATION / NORTHWESTERN THE GARAGE</p><h3>Jumpstart<br /><em>Demo Day.</em></h3><p>Shared the Myo-20&rsquo;s design approach and the case for accessible, capable robotic actuation.</p></div>
-        </article>
-        <article class="project project-feature launcher-project reveal" aria-labelledby="launcher-title">
-          <figure class="project-visual video-visual"><video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Electromagnetic ball launcher demonstration"><source src="assets/railgun-demo-web.mp4" type="video/mp4" />Your browser does not support this video.</video><figcaption>BENCH DEMONSTRATION / 2026</figcaption></figure>
-          <div class="project-copy"><p class="project-number">PROJECT 03 / ACADEMIC BUILD</p><h2 id="launcher-title">Electromagnetic<br /><em>launcher.</em></h2><p class="project-description">Design lead (with one partner) for an electromagnetically powered rail launcher using a 48V, 90A system to launch tennis balls. Owned both the high-current power electronics and the mechanical rail assembly.</p><ul class="tag-list"><li>48V / 90A System</li><li>High-Current Electronics</li><li>Mechanical Rail Assembly</li></ul><a class="project-link" href="#contact">Ask about the project <span>↗</span></a></div>
-        </article>
       </section>
 
-      <section class="field-notes section" id="notes" aria-labelledby="notes-title">
-        <div class="field-notes-heading reveal"><p class="section-kicker"><span>03</span> Engineering notes</p><h2 id="notes-title">Engineering<br /><em>notes.</em></h2></div>
-        <div class="field-notes-grid">
-          <article class="field-note reveal"><span>01 / FORMULA</span><h3>Design reviews</h3><p>Formula Racing forced me to back up every mechanical decision with hard data—tolerance stacks, datasheets, FEA/CFD, and hand calculations.</p></article>
-          <article class="field-note reveal"><span>02 / KINETIC</span><h3>Real customers &amp; DFM</h3><p>Shipping hardware to university robotics labs meant I couldn&rsquo;t stop at a working prototype; I had to design for manufacturability, repeatability, and easy assembly.</p></article>
-          <article class="field-note field-note-payload reveal"><figure class="zoomable"><img src="Screenshot 2026-11-30 202812.png" width="1090" height="823" loading="lazy" alt="NUStars payload power board schematic in Altium centered on an STM32G474VET6 microcontroller" /></figure><div><span>03 / NUSTARS ROCKETRY</span><h3>Payload power board</h3><p>Designing an STM32G474VET6 power distribution PCB in Altium with automatic power limiting, CAN/I2C, and battery state-of-charge estimation, while supporting liquid engine injector and test stand research.</p></div></article>
-          <article class="field-note reveal"><span>04 / RAINBOW ROBOTICS</span><h3>Cobot hardware</h3><p>Mechanical Engineering Intern: handled brake component upgrades, servo motor repairs, and control-box firmware updates on RB10/RB20 cobots and the Y1 humanoid, plus programmed palletizing and CNC milling demos for customers.</p></article>
+      <section class="page-section analysis-section" id="analysis" aria-labelledby="analysis-title">
+        <div class="section-heading"><span class="section-index">03</span><h2 id="analysis-title">CAD &amp; Thermal Analysis</h2></div>
+        <div class="analysis-grid">
+          <figure class="media-figure zoomable"><img src="assets/coldplate-thermal.png" width="880" height="507" loading="lazy" alt="Thermal simulation of the cold plate at 450 watt heat load and 3 liters per minute flow" /><figcaption>Fig. 5.1 | Cold plate thermal model<br /><span>450 W heat load at 3 L/min flow | Peak temperature and geometry change pending</span></figcaption></figure>
+          <figure class="media-figure zoomable"><img src="assets/coldplate-pressure.png" width="850" height="492" loading="lazy" alt="Pressure simulation of the cold plate flow channels" /><figcaption>Fig. 5.2 | Cold plate flow model<br /><span>Flow channel pressure drop | kPa drop and manifold optimization pending</span></figcaption></figure>
         </div>
       </section>
 
-      <section class="development section" id="analysis" aria-labelledby="analysis-title">
-        <div class="section-kicker reveal"><span>04</span> CAD &amp; thermal analysis</div>
-        <div class="development-heading reveal"><h2 id="analysis-title">CAD &amp; thermal<br /><em>analysis.</em></h2><p>Simulation work supporting the battery system&rsquo;s thermal and mechanical development.</p></div>
-        <div class="development-grid analysis-grid">
-          <figure class="reveal zoomable"><img src="assets/coldplate-thermal.png" width="880" height="507" loading="lazy" alt="Thermal simulation of the cold plate at 450 watt heat load and 3 liters per minute flow" /><figcaption><span>04</span><strong>Cold plate / thermal model</strong><small>450 W heat load at 3 L/min flow</small></figcaption></figure>
-          <figure class="reveal zoomable"><img src="assets/coldplate-pressure.png" width="850" height="492" loading="lazy" alt="Pressure simulation of the cold plate flow channels" /><figcaption><span>05</span><strong>Cold plate / flow model</strong><small> </small></figcaption></figure>
+      <section class="page-section experience-section" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading"><span class="section-index">04</span><h2 id="experience-title">Experience &amp; Hardware Notes</h2></div>
+        <div class="experience-list">
+          <article><span>01</span><div><h3>Kinetic Robotics</h3><p><strong>Founder &amp; Lead Mechanical Engineer.</strong> Myo-20 QDD actuator, $10k+ raised, and university lab deployments.</p></div></article>
+          <article><span>02</span><div><h3>Northwestern Formula Racing</h3><p><strong>High Voltage Electronics &amp; Battery Engineer.</strong> Tractive battery enclosure, 80 kW HV box, and liquid-cooled cold plates.</p></div></article>
+          <article class="experience-schematic"><span>03</span><div><h3>NUStars Rocketry</h3><p><strong>Payload Electrical &amp; Injectors Engineer.</strong> STM32G474VET6 power distribution PCB in Altium with power limiting, CAN/I2C, and state-of-charge estimation.</p></div><figure class="media-figure zoomable"><img src="Screenshot 2026-11-30 202812.png" width="1090" height="823" loading="lazy" alt="NUStars payload power board schematic in Altium centered on an STM32G474VET6 microcontroller" /><figcaption>Fig. 6.1 | Payload power board schematic</figcaption></figure></article>
+          <article><span>04</span><div><h3>Rainbow Robotics, Samsung Subsidiary</h3><p><strong>Mechanical Engineering Intern.</strong> RB10/RB20 cobot brake upgrades, servo motor repairs, Y1 humanoid hardware, and customer palletizing and CNC demos.</p></div></article>
         </div>
-        <p class="wip-note reveal"><span></span> Tractive-system work is ongoing. Images shown represent active development—not a final released design.</p>
       </section>
 
-      <section class="closing section" id="contact" aria-labelledby="contact-title">
-        <div class="closing-orbit" aria-hidden="true"></div>
-        <p class="section-kicker reveal"><span>05</span> Experience &amp; contact</p>
-        <div class="experience-ledger reveal"><p>Selected experience</p><div><span>Kinetic Robotics</span><strong>Founder &amp; Lead Mechanical Engineer</strong></div><div><span>Northwestern Formula Racing</span><strong>High Voltage Electronics &amp; Battery Engineer</strong></div><div><span>NUStars Rocketry</span><strong>Payload Electrical &amp; Injectors Engineer</strong></div><div><span>Rainbow Robotics</span><strong>Mechanical Engineering Intern</strong></div></div>
-        <p class="eyebrow reveal"><span class="signal"></span> Open to consequential work</p>
-        <h2 class="reveal" id="contact-title">Let&rsquo;s build<br />something that<br /><em>moves.</em></h2>
-        <p class="closing-copy reveal">I&rsquo;m interested in conversations with teams creating the next generation of transportation, aerospace, energy, and robotic systems.</p>
-        <a class="button button-light reveal copy-email" href="mailto:DimitriGunawan2029@gmail.com?subject=Portfolio%20inquiry" data-copy-email="DimitriGunawan2029@gmail.com">Get in touch <span>↗</span></a><p class="contact-status" id="email-status" role="status" aria-live="polite"></p>
-        <div class="contact-details reveal"><p><span>Availability</span> Internships: January through early September</p><div><a href="https://www.linkedin.com/in/dimitrigunawan/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/DimitriG29" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+      <section class="page-section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading"><span class="section-index">05</span><h2 id="contact-title">Contact</h2></div>
+        <div class="contact-content">
+          <p>Available for internships: January to September 2026</p>
+          <div><a href="mailto:DimitriGunawan2029@u.northwestern.edu">DimitriGunawan2029@u.northwestern.edu</a><a href="https://www.linkedin.com/in/dimitrigunawan/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/DimitriG29" target="_blank" rel="noreferrer">GitHub</a></div>
+        </div>
       </section>
     </main>
-    <div class="lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Expanded image" hidden><button class="lightbox-close" type="button" aria-label="Close expanded image">×</button><img class="lightbox-image" src="" alt="" /><p class="lightbox-caption"></p></div>
-    <footer><a class="wordmark" href="#top">Dimitri Gunawan</a><p>Mechanical engineering, mechatronics &amp; robotics.</p><p><a href="https://www.linkedin.com/in/dimitrigunawan/" target="_blank" rel="noreferrer">LinkedIn</a> &nbsp; <a href="https://github.com/DimitriG29" target="_blank" rel="noreferrer">GitHub</a> &nbsp; © <span id="year"></span></p></footer>
+
+    <div class="lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Expanded image" hidden>
+      <button class="lightbox-close" type="button" aria-label="Close expanded image">Close</button>
+      <img class="lightbox-image" src="" alt="" />
+      <p class="lightbox-caption"></p>
+    </div>
+    <footer><span>Dimitri Gunawan</span><span>Mechanical Engineering · Northwestern University</span><span>© <span id="year"></span></span></footer>
     <script src="script.js"></script>
   </body>
 </html>
