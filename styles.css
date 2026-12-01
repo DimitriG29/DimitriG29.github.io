@@ -80,7 +80,10 @@ figcaption { margin-top: 9px; color: var(--muted); font: 11px/1.45 "IBM Plex Mon
 .contact-content p { margin: 0; font-size: 18px; }
 .contact-content div { display: flex; flex-wrap: wrap; align-content: start; gap: 10px 22px; font: 13px "IBM Plex Mono", monospace; }
 
-footer { max-width: var(--max); margin: 0 auto; padding: 24px; color: var(--muted); font: 11px "IBM Plex Mono", monospace; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: var(--max); margin: 0 auto; padding: 24px; color: var(--muted); font: 11px "IBM Plex Mono", monospace; }
+.portfolio-pdf { border: 1px solid var(--line); padding: 7px 10px; color: var(--ink); background: transparent; font: inherit; cursor: pointer; }
+.portfolio-pdf:hover { border-color: var(--ink); }
+.portfolio-pdf:disabled { cursor: wait; opacity: .6; }
 
 .lightbox { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 64px 28px 44px; background: rgba(20, 20, 18, .96); }
 .lightbox[hidden] { display: none; }
@@ -116,6 +119,7 @@ body.lightbox-open { overflow: hidden; }
   .iteration-grid article, .iteration-grid article + article { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .iteration-grid article:last-child { border-bottom: 0; }
   .experience-schematic .media-figure { grid-column: auto; }
+  footer { align-items: flex-start; flex-direction: column; }
 }
 
 /* Preserve source proportions for every technical render, simulation, and
@@ -138,4 +142,19 @@ body.lightbox-open { overflow: hidden; }
   max-height: 540px;
   aspect-ratio: auto !important;
   object-fit: contain !important;
+}
+
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff; color: #111; }
+  body { font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lightbox, .portfolio-pdf { display: none !important; }
+  .site-header { padding-right: 0; padding-left: 0; }
+  .site-header nav { display: none; }
+  main { max-width: none; padding: 0; }
+  .page-section { padding: 10mm 0; }
+  .project, .media-figure, .figure-grid figure, .iteration-log, .experience-list > article { break-inside: avoid; }
+  .hero, .project-layout, .project-subitem, .analysis-grid, .experience-list .experience-schematic { gap: 7mm; }
+  img, video { max-height: 125mm !important; }
+  footer { padding: 7mm 0 0; }
 }

@@ -49,3 +49,33 @@ lightbox?.addEventListener('click', (event) => {
 addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeLightbox();
 });
+
+// The PDF is exported from the currently rendered portfolio instead of from a
+// separate asset, so its copy, figures, and specifications stay in sync.
+const pdfButton = document.querySelector('[data-portfolio-pdf]');
+
+if (pdfButton) {
+  const defaultLabel = pdfButton.textContent;
+  const waitForImage = (image) => new Promise((resolve) => {
+    if (image.complete) return resolve();
+    image.addEventListener('load', resolve, { once: true });
+    image.addEventListener('error', resolve, { once: true });
+  });
+
+  pdfButton.addEventListener('click', async () => {
+    pdfButton.disabled = true;
+    pdfButton.textContent = 'Preparing PDF';
+
+    const images = Array.from(document.images);
+    images.forEach((image) => { image.loading = 'eager'; });
+    const fontsReady = document.fonts?.ready || Promise.resolve();
+    await Promise.race([
+      Promise.all([fontsReady, ...images.map(waitForImage)]),
+      new Promise((resolve) => window.setTimeout(resolve, 3000))
+    ]);
+
+    window.print();
+    pdfButton.disabled = false;
+    pdfButton.textContent = defaultLabel;
+  });
+}
