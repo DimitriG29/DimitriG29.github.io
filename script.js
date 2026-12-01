@@ -56,26 +56,34 @@ const pdfButton = document.querySelector('[data-portfolio-pdf]');
 
 if (pdfButton) {
   const defaultLabel = pdfButton.textContent;
-  const waitForImage = (image) => new Promise((resolve) => {
-    if (image.complete) return resolve();
-    image.addEventListener('load', resolve, { once: true });
-    image.addEventListener('error', resolve, { once: true });
-  });
+  let assetsRequested = false;
 
-  pdfButton.addEventListener('click', async () => {
+  const preparePdfAssets = () => {
+    if (assetsRequested) return;
+    assetsRequested = true;
+    document.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+      image.loading = 'eager';
+    });
+  };
+
+  const restorePdfButton = () => {
+    pdfButton.disabled = false;
+    pdfButton.textContent = defaultLabel;
+  };
+
+  pdfButton.addEventListener('pointerenter', preparePdfAssets, { once: true });
+  pdfButton.addEventListener('focus', preparePdfAssets, { once: true });
+
+  pdfButton.addEventListener('click', () => {
+    preparePdfAssets();
     pdfButton.disabled = true;
     pdfButton.textContent = 'Preparing PDF';
 
-    const images = Array.from(document.images);
-    images.forEach((image) => { image.loading = 'eager'; });
-    const fontsReady = document.fonts?.ready || Promise.resolve();
-    await Promise.race([
-      Promise.all([fontsReady, ...images.map(waitForImage)]),
-      new Promise((resolve) => window.setTimeout(resolve, 3000))
-    ]);
-
+    // This must remain synchronous with the click. Browsers block print
+    // dialogs opened after an await, timeout, or other asynchronous boundary.
     window.print();
-    pdfButton.disabled = false;
-    pdfButton.textContent = defaultLabel;
+    window.setTimeout(restorePdfButton, 0);
   });
+
+  addEventListener('afterprint', restorePdfButton);
 }
