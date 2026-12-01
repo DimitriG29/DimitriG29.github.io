@@ -23,7 +23,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .page-section { padding: 74px 0; border-bottom: 1px solid var(--line); }
 .section-index, .project-index, .subsection-heading span, .project-subitem > div > span, .experience-list > article > span { color: var(--muted); font: 12px/1 "IBM Plex Mono", monospace; }
 .section-heading { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; align-items: baseline; margin-bottom: 42px; }
-.section-heading h2, .project-heading h2 { margin: 0; font-size: clamp(26px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; }
+.section-heading h2 { margin: 0; font-size: clamp(26px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; }
 
 .hero { display: grid; grid-template-columns: 90px minmax(250px, .65fr) minmax(0, 1.35fr); gap: 24px; align-items: start; padding-top: 62px; }
 .hero-copy h1 { max-width: 430px; margin: 0 0 22px; font-size: clamp(42px, 5.8vw, 76px); font-weight: 600; letter-spacing: -.06em; line-height: .98; }
@@ -35,53 +35,52 @@ figcaption { margin-top: 9px; color: var(--muted); font: 11px/1.45 "IBM Plex Mon
 
 .project + .project { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line); }
 .project-heading { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 30px; }
-.project-heading h2 { font-size: clamp(24px, 3vw, 38px); }
+.project-heading h3 { margin: 0; font-size: clamp(24px, 3vw, 38px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; }
 .spec-line { margin: 10px 0 0; color: var(--muted); font: 12px/1.5 "IBM Plex Mono", monospace; }
 .project-layout { display: grid; grid-template-columns: minmax(240px, .55fr) minmax(0, 1.45fr); gap: 36px; align-items: start; }
 .project-copy p { max-width: 48ch; margin: 0 0 18px; }
 .media-figure, .figure-grid figure { min-width: 0; margin: 0; }
 .media-figure img, .media-figure video, .figure-grid img { display: block; width: 100%; background: #fff; }
 .video-figure video { aspect-ratio: 16 / 9; object-fit: contain; background: #121212; }
+.project-layout .media-figure > img, .project-layout .media-figure > video, .project-subitem .media-figure > img { width: auto; max-width: 100%; max-height: 540px; object-fit: contain; }
 .zoomable { cursor: zoom-in; }
 .figure-grid { display: grid; gap: 18px; margin-top: 24px; }
 .formula-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 126px; }
-.myo-figures { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.myo-figures figure { display: flex; flex-direction: column; }
-.myo-figures img { flex: 1; min-height: 230px; object-fit: cover; }
-.myo-figures figure:nth-child(4) img { object-position: center; }
+.myo-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.myo-figures figure { min-width: 0; margin: 0; }
+.myo-figures .image-frame { width: 100%; max-width: 427px; aspect-ratio: 4 / 3; overflow: hidden; background: #ececea; }
+.myo-figures .image-frame img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 
 .iteration-log { margin-top: 38px; border-top: 1px solid var(--line); }
-.subsection-heading { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 19px 0; border-bottom: 1px solid var(--line); }
-.subsection-heading h3 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+.subsection-heading { padding: 19px 0; border-bottom: 1px solid var(--line); }
+.subsection-heading h4 { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
 .iteration-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .iteration-grid article { padding: 24px 22px 28px 0; border-right: 1px solid var(--line); }
 .iteration-grid article + article { padding-left: 22px; }
 .iteration-grid article:last-child { border-right: 0; }
-.iteration-grid span { color: var(--muted); font: 11px "IBM Plex Mono", monospace; }
-.iteration-grid h3 { margin: 30px 0 12px; font-size: 18px; font-weight: 600; line-height: 1.2; }
+.iteration-grid h4 { margin: 0 0 12px; font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
 .iteration-grid p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
 
 .project-subitem { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr); gap: 28px; align-items: start; margin-top: 38px; padding-top: 38px; border-top: 1px solid var(--line); }
-.project-subitem > div > span { display: block; margin: 3px 0 24px; }
-.project-subitem h3 { margin: 0 0 14px; font-size: 21px; line-height: 1.15; }
+.project-subitem h4 { margin: 0 0 14px; font-size: 1.25rem; line-height: 1.15; }
 .project-subitem p { max-width: 40ch; margin: 0; color: var(--muted); }
 
 .analysis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .analysis-grid figcaption span { display: inline-block; margin-top: 3px; font-size: 10px; }
 
 .experience-list { border-top: 1px solid var(--line); }
-.experience-list > article { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; padding: 25px 0; border-bottom: 1px solid var(--line); }
+.experience-list > article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 25px 0; border-bottom: 1px solid var(--line); }
 .experience-list h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
 .experience-list p { max-width: 72ch; margin: 0; color: var(--muted); }
 .experience-list strong { color: var(--ink); font-weight: 600; }
-.experience-list .experience-schematic { grid-template-columns: 90px minmax(220px, .65fr) minmax(300px, 1fr); }
-.experience-schematic .media-figure { grid-column: 3; grid-row: 1; }
+.experience-list .experience-schematic { grid-template-columns: minmax(220px, .65fr) minmax(300px, 1fr); }
+.experience-schematic .media-figure { grid-column: 2; grid-row: 1; }
 
 .contact-content { display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); gap: 24px; }
 .contact-content p { margin: 0; font-size: 18px; }
 .contact-content div { display: flex; flex-wrap: wrap; align-content: start; gap: 10px 22px; font: 13px "IBM Plex Mono", monospace; }
 
-footer { display: flex; justify-content: space-between; gap: 20px; max-width: var(--max); margin: 0 auto; padding: 24px; color: var(--muted); font: 11px "IBM Plex Mono", monospace; }
+footer { max-width: var(--max); margin: 0 auto; padding: 24px; color: var(--muted); font: 11px "IBM Plex Mono", monospace; }
 
 .lightbox { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 64px 28px 44px; background: rgba(20, 20, 18, .96); }
 .lightbox[hidden] { display: none; }
@@ -95,11 +94,11 @@ body.lightbox-open { overflow: hidden; }
   .site-header nav { justify-content: flex-start; }
   .hero { grid-template-columns: 64px minmax(0, 1fr); }
   .hero-figure { grid-column: 2; }
-  .section-heading, .project-heading, .subsection-heading, .experience-list > article { grid-template-columns: 64px minmax(0, 1fr); }
+  .section-heading, .project-heading { grid-template-columns: 64px minmax(0, 1fr); }
   .formula-figures { margin-left: 84px; }
-  .myo-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .experience-list .experience-schematic { grid-template-columns: 64px minmax(0, 1fr); }
-  .experience-schematic .media-figure { grid-column: 2; grid-row: auto; margin-top: 6px; }
+  .myo-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience-list .experience-schematic { grid-template-columns: minmax(0, 1fr); }
+  .experience-schematic .media-figure { grid-column: auto; grid-row: auto; margin-top: 6px; }
 }
 
 @media (max-width: 680px) {
@@ -108,19 +107,35 @@ body.lightbox-open { overflow: hidden; }
   .page-section { padding: 52px 0; }
   .hero { grid-template-columns: 1fr; gap: 18px; }
   .hero > .section-index, .hero-figure { grid-column: auto; }
-  .section-heading, .project-heading, .subsection-heading, .experience-list > article, .experience-list .experience-schematic { grid-template-columns: 1fr; gap: 12px; }
+  .section-heading, .project-heading, .experience-list > article, .experience-list .experience-schematic { grid-template-columns: 1fr; gap: 12px; }
   .section-heading { margin-bottom: 28px; }.project-heading { margin-bottom: 22px; }
   .project-layout, .project-subitem, .analysis-grid, .contact-content { grid-template-columns: 1fr; gap: 24px; }
   .formula-figures { grid-template-columns: 1fr; margin-left: 0; }
-  .myo-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .myo-figures img { min-height: 190px; }
+  .myo-figures { grid-template-columns: 1fr; }
   .iteration-grid { grid-template-columns: 1fr; }
   .iteration-grid article, .iteration-grid article + article { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .iteration-grid article:last-child { border-bottom: 0; }
   .experience-schematic .media-figure { grid-column: auto; }
-  footer { flex-direction: column; }
 }
 
-@media (max-width: 400px) {
-  .myo-figures { grid-template-columns: 1fr; }
+/* Preserve source proportions for every technical render, simulation, and
+   schematic. These rules sit last so intrinsic image dimensions cannot be
+   overridden by a layout-specific width or height declaration. */
+.media-figure > img,
+.figure-grid > figure > img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 540px;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+}
+.formula-figures > figure > img { max-height: 420px; }
+.analysis-grid > figure > img { max-height: 420px; }
+.experience-schematic .media-figure > img { max-height: 420px; }
+.media-figure > video {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 540px;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
 }
