@@ -84,6 +84,41 @@ footer { display: flex; align-items: baseline; justify-content: flex-start; gap:
 .portfolio-pdf { appearance: none; border: 0; padding: 0; color: var(--ink); background: transparent; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .portfolio-pdf:hover { color: var(--accent); }
 .portfolio-pdf:disabled { cursor: wait; opacity: .6; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* The PDF is a purpose-built document assembled from the live portfolio's
+   headings, copy, and figure assets. It avoids copying the responsive website
+   grid, which makes the result legible at A4 size and keeps image proportions
+   intact. */
+#portfolio-pdf-source { position: relative; width: 794px; margin: 0 auto; padding: 0 42px; overflow: hidden; pointer-events: none; background: #fff; color: var(--ink); }
+/* The source stays in normal document flow while html2pdf captures it. An
+   off-screen source looks tidier in the browser, but html2canvas renders it
+   as an empty rectangle in Chromium. It is appended after the footer and
+   removed immediately after the download starts. */
+.html2pdf__container #portfolio-pdf-source { position: static; overflow: visible; }
+#portfolio-pdf-source, #portfolio-pdf-source * { box-sizing: border-box; animation: none !important; transition: none !important; }
+#portfolio-pdf-source .portfolio-pdf-masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 30px 0 16px; border-bottom: 2px solid var(--accent); font: 10px/1.45 "IBM Plex Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+#portfolio-pdf-source .portfolio-pdf-masthead div { display: flex; flex-direction: column; gap: 4px; }
+#portfolio-pdf-source .portfolio-pdf-masthead b { color: var(--ink); font: 600 20px/1 "IBM Plex Sans", Arial, sans-serif; letter-spacing: -.02em; text-transform: none; }
+#portfolio-pdf-source h1, #portfolio-pdf-source h2, #portfolio-pdf-source h3 { margin: 0; color: var(--ink); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+#portfolio-pdf-source h1 { font-size: 48px; }
+#portfolio-pdf-source h2 { padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 29px; }
+#portfolio-pdf-source h3 { font-size: 20px; }
+#portfolio-pdf-source p { margin: 12px 0 0; font-size: 14px; line-height: 1.55; }
+#portfolio-pdf-source .portfolio-pdf-masthead span, #portfolio-pdf-source .pdf-spec-line, #portfolio-pdf-source figcaption, #portfolio-pdf-source .portfolio-pdf-footer { color: var(--muted); font: 10px/1.45 "IBM Plex Mono", monospace; }
+#portfolio-pdf-source .pdf-intro { padding: 36px 0 30px; }
+#portfolio-pdf-source .pdf-intro > p { max-width: 65ch; color: var(--muted); font-size: 16px; }
+#portfolio-pdf-source .pdf-section { padding: 30px 0; border-top: 1px solid var(--line); }
+#portfolio-pdf-source .pdf-project, #portfolio-pdf-source .pdf-experience { padding: 25px 0; border-bottom: 1px solid var(--line); break-inside: avoid; page-break-inside: avoid; }
+#portfolio-pdf-source .pdf-spec-line { margin-top: 7px; }
+#portfolio-pdf-source .pdf-figure { margin: 18px 0 0; break-inside: avoid; page-break-inside: avoid; }
+#portfolio-pdf-source .pdf-figure img { display: block; width: 100%; max-height: 310px; height: auto; object-fit: contain; object-position: center; background: #f4f4f1; }
+#portfolio-pdf-source .pdf-figure figcaption { margin-top: 7px; }
+#portfolio-pdf-source .pdf-figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+#portfolio-pdf-source .pdf-figure-grid .pdf-figure { margin: 0; }
+#portfolio-pdf-source .pdf-figure-grid .pdf-figure img { max-height: 220px; }
+#portfolio-pdf-source .pdf-contact p { font-size: 13px; }
+#portfolio-pdf-source .portfolio-pdf-footer { display: flex; justify-content: space-between; padding: 22px 0 30px; letter-spacing: .06em; text-transform: uppercase; }
 
 .lightbox { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 64px 28px 44px; background: rgba(20, 20, 18, .96); }
 .lightbox[hidden] { display: none; }
