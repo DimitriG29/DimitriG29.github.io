@@ -54,7 +54,7 @@ addEventListener('keydown', (event) => {
 // sync without maintaining a second, separately uploaded document.
 const pdfButton = document.querySelector('[data-portfolio-pdf]');
 
-if (pdfButton) {
+if (false && pdfButton) {
   const defaultLabel = pdfButton.textContent;
   const note = document.querySelector('#portfolio-pdf-note');
   const libraryUrl = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
@@ -201,6 +201,145 @@ if (pdfButton) {
       source?.remove();
       pdfButton.disabled = false;
       if (pdfButton.textContent !== 'Try PDF download again') pdfButton.textContent = defaultLabel;
+    }
+  });
+}
+
+/* Direct PDF composition avoids browser canvas capture entirely. The content
+   and figures still come from the live portfolio, but jsPDF writes them into
+   the document itself instead of screenshotting an HTML clone. */
+const directPdfButton = document.querySelector('[data-portfolio-pdf]');
+
+if (directPdfButton) {
+  const defaultLabel = directPdfButton.textContent;
+  const note = document.querySelector('#portfolio-pdf-note');
+  const libraryUrl = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+
+  const loadJsPdf = () => window.jspdf?.jsPDF ? Promise.resolve(window.jspdf.jsPDF) : new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = libraryUrl;
+    script.async = true;
+    script.onload = () => window.jspdf?.jsPDF ? resolve(window.jspdf.jsPDF) : reject(new Error('PDF library unavailable'));
+    script.onerror = () => reject(new Error('PDF library could not load'));
+    document.head.appendChild(script);
+  });
+
+  const clean = (value) => value?.replace(/\s+/g, ' ').trim() || '';
+  const figureSource = (container) => {
+    const image = container?.querySelector('img');
+    const video = container?.querySelector('video[poster]');
+    const asset = image || video;
+    const source = asset?.currentSrc || asset?.getAttribute(image ? 'src' : 'poster');
+    return source ? new URL(source, window.location.href).href : '';
+  };
+  const imageData = async (container) => {
+    const source = figureSource(container);
+    if (!source) return null;
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.src = source;
+    await (image.decode ? image.decode() : new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; }));
+    const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return { data: canvas.toDataURL('image/jpeg', .9), ratio: canvas.width / canvas.height };
+  };
+
+  directPdfButton.addEventListener('click', async () => {
+    directPdfButton.disabled = true;
+    directPdfButton.textContent = 'Building PDF…';
+    note.textContent = 'Building a formatted PDF from the current portfolio content.';
+
+    try {
+      const JsPdf = await loadJsPdf();
+      const doc = new JsPdf({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      const margin = 14;
+      const width = 182;
+      const bottom = 282;
+      let y = 18;
+      const newPage = () => { doc.addPage(); y = 18; };
+      const ensure = (height) => { if (y + height > bottom) newPage(); };
+      const write = (value, size = 10, style = 'normal', color = [28, 28, 26], gap = 4) => {
+        const text = clean(value);
+        if (!text) return;
+        doc.setFont('helvetica', style);
+        doc.setFontSize(size);
+        doc.setTextColor(...color);
+        const lines = doc.splitTextToSize(text, width);
+        const lineHeight = size * .43;
+        ensure(lines.length * lineHeight + gap);
+        doc.text(lines, margin, y);
+        y += lines.length * lineHeight + gap;
+      };
+      const rule = () => { ensure(5); doc.setDrawColor(212, 212, 208); doc.line(margin, y, margin + width, y); y += 5; };
+      const addFigure = async (container) => {
+        try {
+          const asset = await imageData(container);
+          if (!asset) return;
+          const height = Math.min(78, width / asset.ratio);
+          ensure(height + 10);
+          doc.addImage(asset.data, 'JPEG', margin, y, width, height, undefined, 'FAST');
+          y += height + 2;
+          write(container?.querySelector('figcaption')?.textContent, 8, 'normal', [98, 98, 93], 6);
+        } catch (error) {
+          console.warn('Skipped PDF image', error);
+        }
+      };
+      const heading = (text) => { rule(); write(text, 18, 'bold', [36, 76, 98], 7); };
+
+      write('Dimitri Gunawan', 26, 'bold', [28, 28, 26], 2);
+      write('Mechanical Engineering Portfolio', 10, 'normal', [98, 98, 93], 8);
+      const hero = document.querySelector('.hero');
+      hero?.querySelectorAll('.hero-copy > p:not(.hero-links)').forEach((paragraph) => write(paragraph.textContent, 11, 'normal', [58, 58, 53], 5));
+      await addFigure(hero?.querySelector('.hero-figure'));
+
+      const work = document.querySelector('#work');
+      heading(work?.querySelector('.section-heading h2')?.textContent || 'Selected Work');
+      for (const project of work?.querySelectorAll(':scope > .project') || []) {
+        write(project.querySelector('h3')?.textContent, 14, 'bold', [28, 28, 26], 2);
+        write(project.querySelector('.spec-line')?.textContent, 8.5, 'normal', [98, 98, 93], 4);
+        project.querySelectorAll('.project-copy p').forEach((paragraph) => write(paragraph.textContent, 10, 'normal', [58, 58, 53], 4));
+        await addFigure(project.querySelector('.project-layout'));
+      }
+
+      const analysis = document.querySelector('#analysis');
+      heading(analysis?.querySelector('.section-heading h2')?.textContent || 'CAD & Thermal Analysis');
+      for (const figure of analysis?.querySelectorAll('.analysis-grid figure') || []) await addFigure(figure);
+
+      const experience = document.querySelector('#experience');
+      heading(experience?.querySelector('.section-heading h2')?.textContent || 'Experience');
+      for (const item of experience?.querySelectorAll('.experience-list > article') || []) {
+        write(item.querySelector('h3')?.textContent, 12, 'bold', [28, 28, 26], 2);
+        write(item.querySelector('p')?.textContent, 10, 'normal', [58, 58, 53], 5);
+        await addFigure(item);
+      }
+
+      const contact = document.querySelector('#contact');
+      heading(contact?.querySelector('.section-heading h2')?.textContent || 'Contact');
+      contact?.querySelectorAll('.contact-content p, .contact-content a').forEach((item) => write(item.textContent, 10, 'normal', [58, 58, 53], 3));
+
+      const pages = doc.getNumberOfPages();
+      for (let page = 1; page <= pages; page += 1) {
+        doc.setPage(page);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(98, 98, 93);
+        doc.text(`Dimitri Gunawan · Portfolio · ${page}/${pages}`, margin, 290);
+      }
+      doc.save('dimitri-gunawan-portfolio.pdf');
+      note.textContent = 'Downloaded a formatted PDF made from the current portfolio content.';
+    } catch (error) {
+      console.error('Unable to create portfolio PDF', error);
+      note.textContent = 'The PDF could not be created. Check your connection and try again.';
+      directPdfButton.textContent = 'Try PDF download again';
+    } finally {
+      directPdfButton.disabled = false;
+      if (directPdfButton.textContent !== 'Try PDF download again') directPdfButton.textContent = defaultLabel;
     }
   });
 }
