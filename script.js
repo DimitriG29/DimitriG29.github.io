@@ -225,6 +225,27 @@ if (directPdfButton) {
   });
 
   const clean = (value) => value?.replace(/\s+/g, ' ').trim() || '';
+  const loadPortfolioFonts = async (doc) => {
+    const fonts = [
+      ['IBMPlexSans-Regular.ttf', 'normal'],
+      ['IBMPlexSans-SemiBold.ttf', 'bold']
+    ];
+    try {
+      await Promise.all(fonts.map(async ([file, style]) => {
+        const response = await fetch(`https://github.com/IBM/plex/raw/main/packages/plex-sans/fonts/complete/ttf/${file}`);
+        if (!response.ok) throw new Error(`Could not load ${file}`);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        let binary = '';
+        bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+        doc.addFileToVFS(file, btoa(binary));
+        doc.addFont(file, 'IBMPlexSans', style);
+      }));
+      return 'IBMPlexSans';
+    } catch (error) {
+      console.warn('Using PDF font fallback', error);
+      return 'helvetica';
+    }
+  };
   const figureSource = (container) => {
     const image = container?.querySelector('img');
     const video = container?.querySelector('video[poster]');
@@ -258,16 +279,27 @@ if (directPdfButton) {
     try {
       const JsPdf = await loadJsPdf();
       const doc = new JsPdf({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      const fontFamily = await loadPortfolioFonts(doc);
       const margin = 14;
       const width = 182;
       const bottom = 282;
+      const ink = [28, 28, 26];
+      const muted = [98, 98, 93];
+      const accent = [36, 76, 98];
+      const wash = [236, 241, 243];
       let y = 18;
-      const newPage = () => { doc.addPage(); y = 18; };
+      const newPage = () => {
+        doc.addPage();
+        doc.setDrawColor(...accent);
+        doc.setLineWidth(.65);
+        doc.line(margin, 12, margin + width, 12);
+        y = 19;
+      };
       const ensure = (height) => { if (y + height > bottom) newPage(); };
       const write = (value, size = 10, style = 'normal', color = [28, 28, 26], gap = 4) => {
         const text = clean(value);
         if (!text) return;
-        doc.setFont('helvetica', style);
+        doc.setFont(fontFamily, style);
         doc.setFontSize(size);
         doc.setTextColor(...color);
         const lines = doc.splitTextToSize(text, width);
@@ -276,24 +308,58 @@ if (directPdfButton) {
         doc.text(lines, margin, y);
         y += lines.length * lineHeight + gap;
       };
-      const rule = () => { ensure(5); doc.setDrawColor(212, 212, 208); doc.line(margin, y, margin + width, y); y += 5; };
+      const rule = () => { ensure(5); doc.setDrawColor(212, 212, 208); doc.setLineWidth(.25); doc.line(margin, y, margin + width, y); y += 5; };
       const addFigure = async (container) => {
         try {
           const asset = await imageData(container);
           if (!asset) return;
-          const height = Math.min(78, width / asset.ratio);
+          const maxHeight = 78;
+          let height = width / asset.ratio;
+          let imageWidth = width;
+          if (height > maxHeight) {
+            height = maxHeight;
+            imageWidth = height * asset.ratio;
+          }
           ensure(height + 10);
-          doc.addImage(asset.data, 'JPEG', margin, y, width, height, undefined, 'FAST');
-          y += height + 2;
-          write(container?.querySelector('figcaption')?.textContent, 8, 'normal', [98, 98, 93], 6);
+          doc.setFillColor(247, 247, 245);
+          doc.rect(margin, y, width, height, 'F');
+          doc.addImage(asset.data, 'JPEG', margin + (width - imageWidth) / 2, y, imageWidth, height, undefined, 'FAST');
+          doc.setDrawColor(212, 212, 208);
+          doc.rect(margin, y, width, height);
+          y += height + 6;
+          write(container?.querySelector('figcaption')?.textContent, 8, 'normal', muted, 8);
         } catch (error) {
           console.warn('Skipped PDF image', error);
         }
       };
-      const heading = (text) => { rule(); write(text, 18, 'bold', [36, 76, 98], 7); };
+      const heading = (text) => {
+        rule();
+        ensure(17);
+        doc.setFillColor(...wash);
+        doc.roundedRect(margin, y, width, 13, 1.5, 1.5, 'F');
+        doc.setFont(fontFamily, 'bold');
+        doc.setFontSize(16);
+        doc.setTextColor(...accent);
+        doc.text(clean(text), margin + 5, y + 8.5);
+        y += 17;
+      };
+      const projectTitle = (title, specification) => {
+        ensure(18);
+        doc.setFillColor(248, 248, 246);
+        doc.roundedRect(margin, y, width, 14, 1.5, 1.5, 'F');
+        doc.setFont(fontFamily, 'bold');
+        doc.setFontSize(13);
+        doc.setTextColor(...ink);
+        doc.text(clean(title), margin + 4, y + 5.7);
+        doc.setFont(fontFamily, 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(...muted);
+        doc.text(doc.splitTextToSize(clean(specification), width - 8), margin + 4, y + 10);
+        y += 18;
+      };
 
-      write('Dimitri Gunawan', 26, 'bold', [28, 28, 26], 2);
-      write('Mechanical Engineering Portfolio', 10, 'normal', [98, 98, 93], 8);
+      write('Dimitri Gunawan', 26, 'bold', ink, 2);
+      write('Mechanical Engineering Portfolio', 10, 'normal', muted, 8);
       const hero = document.querySelector('.hero');
       hero?.querySelectorAll('.hero-copy > p:not(.hero-links)').forEach((paragraph) => write(paragraph.textContent, 11, 'normal', [58, 58, 53], 5));
       await addFigure(hero?.querySelector('.hero-figure'));
@@ -301,8 +367,7 @@ if (directPdfButton) {
       const work = document.querySelector('#work');
       heading(work?.querySelector('.section-heading h2')?.textContent || 'Selected Work');
       for (const project of work?.querySelectorAll(':scope > .project') || []) {
-        write(project.querySelector('h3')?.textContent, 14, 'bold', [28, 28, 26], 2);
-        write(project.querySelector('.spec-line')?.textContent, 8.5, 'normal', [98, 98, 93], 4);
+        projectTitle(project.querySelector('h3')?.textContent, project.querySelector('.spec-line')?.textContent);
         project.querySelectorAll('.project-copy p').forEach((paragraph) => write(paragraph.textContent, 10, 'normal', [58, 58, 53], 4));
         await addFigure(project.querySelector('.project-layout'));
       }
@@ -320,13 +385,31 @@ if (directPdfButton) {
       }
 
       const contact = document.querySelector('#contact');
+      ensure(50);
       heading(contact?.querySelector('.section-heading h2')?.textContent || 'Contact');
-      contact?.querySelectorAll('.contact-content p, .contact-content a').forEach((item) => write(item.textContent, 10, 'normal', [58, 58, 53], 3));
+      write(contact?.querySelector('.contact-content p')?.textContent, 10, 'normal', [58, 58, 53], 7);
+      const links = Array.from(contact?.querySelectorAll('.contact-content a') || []);
+      const cardHeight = Math.max(20, links.length * 10 + 8);
+      ensure(cardHeight + 4);
+      doc.setFillColor(...wash);
+      doc.roundedRect(margin, y, width, cardHeight, 1.5, 1.5, 'F');
+      links.forEach((link, index) => {
+        const linkY = y + 7 + index * 10;
+        doc.setFont(fontFamily, 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(...accent);
+        doc.textWithLink(clean(link.textContent), margin + 5, linkY, { url: link.href });
+        doc.setDrawColor(...accent);
+        doc.setLineWidth(.2);
+        const textWidth = doc.getTextWidth(clean(link.textContent));
+        doc.line(margin + 5, linkY + 1.1, margin + 5 + textWidth, linkY + 1.1);
+      });
+      y += cardHeight + 7;
 
       const pages = doc.getNumberOfPages();
       for (let page = 1; page <= pages; page += 1) {
         doc.setPage(page);
-        doc.setFont('helvetica', 'normal');
+        doc.setFont(fontFamily, 'normal');
         doc.setFontSize(8);
         doc.setTextColor(98, 98, 93);
         doc.text(`Dimitri Gunawan · Portfolio · ${page}/${pages}`, margin, 290);
